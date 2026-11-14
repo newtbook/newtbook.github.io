@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ title or "Newtbook — The Offline-First, Browser-Native Markdown Notebook" }}</title>
   <meta name="description" content="{{ description or 'Self-contained, offline-first markdown notebook featuring Obsidian-compatible Live Preview, native Git sync, client-side diagrams, and Model Context Protocol (MCP) AI integration.' }}">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/newtbook-logo.svg">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +20,13 @@
   <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0c0a09]/80 border-b border-[#292524]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="/" class="flex items-center space-x-3 group">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-950/50 group-hover:scale-105 transition-transform">
-          <span class="text-white font-black text-lg">N</span>
+        <div class="w-10 h-10 rounded-xl bg-[#141211] border border-[#262320] flex items-center justify-center p-1 shadow-lg shadow-emerald-950/40 group-hover:border-emerald-500/50 group-hover:scale-105 transition-all">
+          <img src="/assets/img/newtbook-logo.svg" alt="Newtbook Mascot Logo" class="w-full h-full object-contain" />
         </div>
-        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">Newtbook</span>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors leading-none">Newtbook</span>
+          <span class="text-[10px] font-mono text-emerald-400/80 tracking-wider">OFFLINE NOTEBOOK</span>
+        </div>
       </a>
 
       <!-- Desktop Navigation Links -->
@@ -102,10 +106,13 @@
   <footer class="border-t border-[#292524] bg-[#080706] py-14 text-sm text-stone-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center space-x-3">
-        <div class="w-6 h-6 rounded bg-emerald-500 flex items-center justify-center text-stone-950 font-black text-xs">N</div>
-        <span class="text-stone-300 font-semibold">Newtbook</span>
-        <span class="text-stone-600">|</span>
-        <span>Open Source (MIT)</span>
+        <div class="w-9 h-9 rounded-xl bg-[#141211] border border-[#282522] flex items-center justify-center p-1 shadow-md">
+          <img src="/assets/img/newtbook-logo.svg" alt="Newtbook Mascot" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col text-left">
+          <span class="text-stone-200 font-bold leading-tight">Newtbook</span>
+          <span class="text-[11px] text-stone-500">Open Source (MIT) • Offline-First</span>
+        </div>
       </div>
 
       <!-- Maker's Mark -->

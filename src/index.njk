@@ -10,8 +10,8 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
   
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
     <!-- Release Badge -->
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-950/40 text-emerald-300 text-xs font-medium mb-8 backdrop-blur-sm">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/40 text-emerald-300 text-xs font-medium mb-8 backdrop-blur-sm">
+      <img src="/assets/img/newtbook-logo.svg" alt="Newt mascot icon" class="w-4 h-4 object-contain" />
       <span>100% Offline-First • Zero Cloud Lock-In • Native Git Sync</span>
     </div>
 
@@ -51,6 +51,7 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
               <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
             </div>
             <div class="flex items-center space-x-2 px-6 py-1 bg-[#0c0a09] border border-[#24211e] rounded-md text-xs font-mono text-stone-400">
+              <img src="/assets/img/newtbook-logo.svg" alt="Newtbook Favicon" class="w-3.5 h-3.5 object-contain" />
               <span class="text-emerald-400">🔒 http://localhost:8080</span>
               <span class="text-stone-600">/</span>
               <span>Newtbook Showcase</span>
@@ -1265,7 +1266,10 @@ window.<span class="text-amber-400">newtbook</span>.registerCodeblockRenderer(<s
           <tr class="border-b border-[#292524] bg-[#181615]">
             <th class="py-5 px-6 font-semibold text-stone-300 w-1/4">Feature / Dimension</th>
             <th class="py-5 px-6 font-bold text-emerald-400 bg-emerald-950/20 border-x border-emerald-500/20 w-1/5 text-center">
-              Newtbook
+              <div class="flex items-center justify-center space-x-2">
+                <img src="/assets/img/newtbook-logo.svg" alt="Newtbook Mascot" class="w-5 h-5 object-contain" />
+                <span>Newtbook</span>
+              </div>
             </th>
             <th class="py-5 px-6 font-semibold text-stone-300 text-center">Obsidian</th>
             <th class="py-5 px-6 font-semibold text-stone-300 text-center">Notion</th>
@@ -1400,8 +1404,13 @@ window.<span class="text-amber-400">newtbook</span>.registerCodeblockRenderer(<s
 </section>
 
 <!-- Quickstart / Deployment Section -->
-<section id="quickstart" class="py-24 bg-[#080706]">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<section id="quickstart" class="py-24 bg-[#080706] relative overflow-hidden">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <div class="flex justify-center mb-6">
+      <div class="w-20 h-20 rounded-3xl bg-gradient-to-b from-[#1c1917] to-[#121110] border border-[#2e2a27] p-3 shadow-2xl flex items-center justify-center hover:scale-105 transition-transform">
+        <img src="/assets/img/newtbook-logo.svg" alt="Newtbook Mascot Logo" class="w-full h-full object-contain" />
+      </div>
+    </div>
     <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-400">Get Started in Seconds</h2>
     <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
       Self-Host Newtbook on Your Server or Laptop
