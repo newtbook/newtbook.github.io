@@ -654,6 +654,125 @@ options:
         </div>
       </div>
     </div>
+
+    <!-- Tailscale & WireGuard Private Mesh Deep-Dive Callout -->
+    <div class="mt-20 pt-16 border-t border-[#1f1c1a]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left: Deep Dive Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex items-center space-x-2.5">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-semibold uppercase tracking-wider">
+              Zero-Trust Private Mesh
+            </span>
+            <span class="text-xs text-stone-500 font-mono">No Port Forwarding Required</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Seamless Mobile Sync via Tailscale &amp; WireGuard
+          </h3>
+
+          <p class="text-stone-300 text-sm leading-relaxed">
+            Unlike cloud note apps that charge recurring subscriptions and host your private journals on unencrypted vendor servers, Newtbook pairs <strong>browser portability</strong> with <strong>WireGuard mesh networking</strong> for total ownership:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="p-4 rounded-xl bg-[#121110] border border-[#24211e] space-y-2">
+              <div class="flex items-center space-x-2 text-cyan-400 font-bold text-xs uppercase tracking-wider">
+                <span>🔒</span>
+                <span>End-to-End Encrypted</span>
+              </div>
+              <p class="text-xs text-stone-400 leading-relaxed">
+                Connect via Tailscale, Headscale, or pure WireGuard. Direct peer-to-peer tunnels ensure your notes never touch public third-party relays.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#121110] border border-[#24211e] space-y-2">
+              <div class="flex items-center space-x-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
+                <span>📱</span>
+                <span>PWA Standalone App</span>
+              </div>
+              <p class="text-xs text-stone-400 leading-relaxed">
+                Tap <em>"Add to Home Screen"</em> in iOS Safari or Android Chrome. Launches as a full-screen, dedicated app with zero browser URL bar distractions.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#121110] border border-[#24211e] space-y-2">
+              <div class="flex items-center space-x-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
+                <span>💸</span>
+                <span>$0 Cloud Subscriptions</span>
+              </div>
+              <p class="text-xs text-stone-400 leading-relaxed">
+                Obsidian charges $48–$96/year just to sync notes to mobile devices. With Newtbook, your private server and mobile mesh are 100% free and open source.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#121110] border border-[#24211e] space-y-2">
+              <div class="flex items-center space-x-2 text-purple-400 font-bold text-xs uppercase tracking-wider">
+                <span>⚡</span>
+                <span>Instant Offline Resiliency</span>
+              </div>
+              <p class="text-xs text-stone-400 leading-relaxed">
+                When you're underground or off-grid, notes load from browser memory cache and auto-push cleanly as soon as your WireGuard tunnel reconnects.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual WireGuard Network Topology Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-cyan-500/30 bg-[#0e0c0b] p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-[#24211e] pb-3">
+              <span class="text-xs font-mono font-bold text-white flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span>Private Mesh Topology</span>
+              </span>
+              <span class="text-[11px] font-mono text-cyan-400">WireGuard / Tailscale</span>
+            </div>
+
+            <!-- Visual Flowchart / Diagram -->
+            <div class="space-y-3 font-mono text-xs">
+              <!-- Node 1: Home Server -->
+              <div class="p-3 rounded-lg bg-[#161413] border border-[#2a2624] flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="text-base">🖥️</span>
+                  <div>
+                    <p class="font-bold text-white text-[12px]">Home Server / NAS / Pi</p>
+                    <p class="text-[10px] text-stone-500">100.115.42.1 • newtbook container</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950/80 text-emerald-400 border border-emerald-500/30">Host</span>
+              </div>
+
+              <!-- Tunnel Connection Indicator -->
+              <div class="flex items-center justify-center py-0.5 space-x-2 text-[11px] text-cyan-400">
+                <span>↕</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/20 text-[10px]">WireGuard Encrypted Tunnel (Peer-to-Peer)</span>
+                <span>↕</span>
+              </div>
+
+              <!-- Node 2: Mobile Client -->
+              <div class="p-3 rounded-lg bg-[#161413] border border-[#2a2624] flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="text-base">📱</span>
+                  <div>
+                    <p class="font-bold text-white text-[12px]">Smartphone / iPad PWA</p>
+                    <p class="text-[10px] text-stone-500">100.115.42.89 • Safari / Chrome</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] bg-cyan-950/80 text-cyan-400 border border-cyan-500/30">Client</span>
+              </div>
+            </div>
+
+            <!-- Terminal / URL Example -->
+            <div class="p-3 rounded-lg bg-[#070605] border border-[#1f1c1a] text-[11px] font-mono text-stone-300 space-y-1">
+              <p class="text-stone-500 text-[10px]"># Access anywhere securely without port forwarding:</p>
+              <p class="text-emerald-400">http://newtbook.tailnet-home.ts.net:8080</p>
+              <p class="text-stone-400 text-[10px]">Git auto-commit on mobile save • 0ms server setup</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
