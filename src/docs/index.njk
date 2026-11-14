@@ -1,0 +1,111 @@
+---
+layout: docs.njk
+title: "Documentation Overview — Newtbook"
+description: "Architecture, key features, and capabilities of Newtbook: the offline-first, browser-native markdown notebook."
+---
+
+<div class="space-y-12">
+  <!-- Doc Title -->
+  <div class="border-b border-[#24211e] pb-8">
+    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold mb-4">
+      <span>Core Architecture &amp; Guide</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      Newtbook Documentation
+    </h1>
+    <p class="mt-4 text-stone-400 text-lg leading-relaxed">
+      Newtbook is an offline-first, browser-native note-taking environment featuring an Obsidian-compatible live preview editor, native Git synchronization, client-side diagrams, Model Context Protocol (MCP) AI tools, and an extensible plugin system.
+    </p>
+  </div>
+
+  <!-- Quick Nav Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <a href="/docs/syntax/" class="p-6 rounded-2xl bg-[#121110] border border-[#24211e] hover:border-emerald-500/40 transition group">
+      <div class="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-105 transition-transform">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      </div>
+      <h3 class="text-base font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Syntax Reference</h3>
+      <p class="text-xs text-stone-400 leading-relaxed">
+        Complete guide to headings, formatting, wikilinks, interactive task checkboxes, frontmatter, and code fences.
+      </p>
+    </a>
+
+    <a href="/docs/diagrams/" class="p-6 rounded-2xl bg-[#121110] border border-[#24211e] hover:border-cyan-500/40 transition group">
+      <div class="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-105 transition-transform">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+      </div>
+      <h3 class="text-base font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Native Diagrams</h3>
+      <p class="text-xs text-stone-400 leading-relaxed">
+        Mermaid flowcharts, Graphviz DOT, Chart.js metrics, and Excalidraw whiteboard editor integration.
+      </p>
+    </a>
+
+    <a href="/docs/plugins/" class="p-6 rounded-2xl bg-[#121110] border border-[#24211e] hover:border-amber-500/40 transition group">
+      <div class="w-10 h-10 rounded-xl bg-amber-950/60 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-105 transition-transform">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+      </div>
+      <h3 class="text-base font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Building Plugins</h3>
+      <p class="text-xs text-stone-400 leading-relaxed">
+        Full developer guide to manifests, client codeblock widgets, custom page views, page actions, and server workers.
+      </p>
+    </a>
+  </div>
+
+  <!-- Key Architecture Principles -->
+  <div class="space-y-6">
+    <h2 class="text-2xl font-bold text-white">System Architecture</h2>
+    <div class="p-6 rounded-2xl bg-[#141211] border border-[#24211e] space-y-4">
+      <div class="flex items-center space-x-3 text-emerald-400 font-mono text-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span class="font-bold">Rust (Axum + Tokio) + Embedded Svelte 5 Frontend</span>
+      </div>
+      <p class="text-stone-300 text-sm leading-relaxed">
+        Newtbook compiles down to a single self-contained binary using <code>rust-embed</code>. There are no Electron dependencies, no Node.js runtime required in production, and zero remote CDN scripts loaded at runtime.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#1f1c1a] text-xs">
+        <div>
+          <span class="font-bold text-white block mb-1">Filesystem Storage</span>
+          <p class="text-stone-400">Notes are plain <code>.md</code> text files stored on your local disk. Newtbook never uses proprietary databases or opaque blob stores.</p>
+        </div>
+        <div>
+          <span class="font-bold text-white block mb-1">Git Versioning</span>
+          <p class="text-stone-400">Built-in <code>git2</code> library syncs notes directly with GitHub, GitLab, or Gitea repositories with optional auto-commit.</p>
+        </div>
+        <div>
+          <span class="font-bold text-white block mb-1">Model Context Protocol</span>
+          <p class="text-stone-400">Native SSE server at <code>/mcp</code> allows Claude Desktop, Cursor, and AI agents to query and update notes directly.</p>
+        </div>
+        <div>
+          <span class="font-bold text-white block mb-1">Cross-Device Mesh</span>
+          <p class="text-stone-400">Connect mobile devices directly over WireGuard or Tailscale with zero cloud subscription fees or relay servers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Default Directory Structure -->
+  <div class="space-y-6">
+    <h2 class="text-2xl font-bold text-white">Directory Layout</h2>
+    <p class="text-stone-400 text-sm leading-relaxed">
+      Newtbook organizes notebooks and configuration cleanly on your local filesystem:
+    </p>
+
+    <pre class="bg-[#090807] p-5 rounded-2xl border border-[#221f1d] text-xs font-mono text-stone-300 overflow-x-auto"><code>~/.config/newtbook/
+├── config.json              # Global user settings (editor themes, auto-save timers)
+└── plugins/                 # Installed custom plugins
+    └── youtube-embed/
+        ├── manifest.json    # Plugin metadata, scope declarations, setting definitions
+        ├── client.js        # Browser JS bundle (codeblock hooks, custom views)
+        ├── worker.sh        # Optional server background task script
+        └── showcase/        # Optional tutorial markdown notes auto-copied to vault
+
+~/notebooks/ (or /data/notebooks/)
+└── Showcase/
+    ├── .newtbook/
+    │   └── notebook.json    # Notebook-specific settings and Git configuration
+    ├── 00 - Start Here.md   # Standard Markdown note files
+    ├── assets/              # Local images, attachments, and SVGs
+    └── Plugins/             # Auto-synced plugin tutorial and showcase notes</code></pre>
+  </div>
+</div>

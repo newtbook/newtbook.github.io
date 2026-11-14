@@ -1,0 +1,163 @@
+---
+layout: docs.njk
+title: "Native Diagrams & Visualizations Reference — Newtbook"
+description: "Comprehensive syntax guide for Mermaid, Graphviz DOT, Chart.js YAML, and Excalidraw whiteboards in Newtbook."
+---
+
+<div class="space-y-12">
+  <!-- Doc Title -->
+  <div class="border-b border-[#24211e] pb-8">
+    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-semibold mb-4">
+      <span>100% Client-Side Rendering</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      Native Diagrams &amp; Visualizations
+    </h1>
+    <p class="mt-4 text-stone-400 text-lg leading-relaxed">
+      Newtbook natively executes and renders 4 diagram engines directly in your browser with zero remote CDN dependencies. All diagram blocks feature a zoom lightbox overlay, copy to clipboard, and instant source toggling.
+    </p>
+  </div>
+
+  <!-- 1. Mermaid -->
+  <section id="mermaid" class="space-y-4">
+    <div class="flex items-center justify-between border-b border-[#24211e] pb-2">
+      <h2 class="text-2xl font-bold text-white">1. Mermaid (Flowcharts &amp; Sequences)</h2>
+      <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 border border-emerald-500/40 text-emerald-300">```mermaid</span>
+    </div>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Write text-based diagrams using Mermaid syntax. Flowcharts, sequence diagrams, class diagrams, state machines, entity relationship diagrams, and git graphs are all supported.
+    </p>
+
+    <div>
+      <span class="text-xs font-mono text-stone-400 block mb-2">Flowchart Example</span>
+      <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>```mermaid
+graph TD
+    Client["Client Browser (Svelte 5 + CodeMirror 6)"] -->|"REST & SSE"| Backend["Rust Backend (Axum + Tokio)"]
+    Backend -->|"Embedded Assets"| FrontendDist["Compiled Assets (rust-embed)"]
+    Backend -->|"Local Git Operations"| GitRepo["Notebook Git Repository (git2)"]
+    Backend -->|"Filesystem Watcher"| Notify["Vault Sync (notify)"]
+```</code></pre>
+    </div>
+
+    <div>
+      <span class="text-xs font-mono text-stone-400 block mb-2">Sequence Diagram Example</span>
+      <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Editor as CodeMirror 6
+    participant Server as Axum Backend
+    participant Git as Local Git Repo
+
+    User->>Editor: Edit note content
+    Editor->>Server: PUT /api/notebooks/{id}/notes/{path}
+    Server->>Git: Write file to vault disk
+    Server-->>Editor: 200 OK (updated_at)
+```</code></pre>
+    </div>
+  </section>
+
+  <!-- 2. Graphviz DOT -->
+  <section id="graphviz" class="space-y-4">
+    <div class="flex items-center justify-between border-b border-[#24211e] pb-2">
+      <h2 class="text-2xl font-bold text-white">2. Graphviz (DOT Graphs)</h2>
+      <span class="px-2 py-0.5 rounded text-xs font-mono bg-teal-950 border border-teal-500/40 text-teal-300">```dot or ```graphviz</span>
+    </div>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Write directed and undirected graphs using standard Graphviz DOT syntax. Newtbook compiles DOT syntax into vector SVG client-side using WebAssembly (<code>@hpcc-js/wasm-graphviz</code>).
+    </p>
+
+    <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>```dot
+digraph Architecture {
+    rankdir=LR;
+    node [shape=box, style=rounded, fontname="sans-serif"];
+    
+    Browser -> Axum [label="HTTP/SSE"];
+    Axum -> Git [label="libgit2"];
+    Axum -> Disk [label="tokio::fs"];
+    Disk -> Notify [label="inotify"];
+    Notify -> Browser [label="Live Refresh"];
+}
+```</code></pre>
+  </section>
+
+  <!-- 3. Chart.js (YAML / JSON) -->
+  <section id="chartjs" class="space-y-4">
+    <div class="flex items-center justify-between border-b border-[#24211e] pb-2">
+      <h2 class="text-2xl font-bold text-white">3. Chart.js (Data Metrics &amp; Charts)</h2>
+      <span class="px-2 py-0.5 rounded text-xs font-mono bg-blue-950 border border-blue-500/40 text-blue-300">```chart</span>
+    </div>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Render interactive HTML5 canvas charts using clean **YAML** (or standard JSON) syntax parsed directly in the browser via <code>js-yaml</code>. Supports bar charts, line graphs, radar, pie, and doughnut charts.
+    </p>
+
+    <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>```chart
+type: bar
+data:
+  labels:
+    - January
+    - February
+    - March
+    - April
+    - May
+  datasets:
+    - label: Notes Created
+      data: [14, 22, 19, 27, 35]
+      backgroundColor: "rgba(16, 185, 129, 0.65)"
+      borderColor: "rgba(16, 185, 129, 1)"
+      borderWidth: 1
+    - label: Words Written (x100)
+      data: [45, 68, 60, 85, 110]
+      backgroundColor: "rgba(59, 130, 246, 0.65)"
+      borderColor: "rgba(59, 130, 246, 1)"
+      borderWidth: 1
+options:
+  height: 280
+```</code></pre>
+  </section>
+
+  <!-- 4. Excalidraw -->
+  <section id="excalidraw" class="space-y-4">
+    <div class="flex items-center justify-between border-b border-[#24211e] pb-2">
+      <h2 class="text-2xl font-bold text-white">4. Excalidraw (Whiteboards &amp; Visual Editor)</h2>
+      <span class="px-2 py-0.5 rounded text-xs font-mono bg-purple-950 border border-purple-500/40 text-purple-300">```excalidraw</span>
+    </div>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Excalidraw code blocks store sketchy whiteboard scenes in JSON. In Newtbook, you can either edit the JSON directly or click the **"Edit Drawing"** button in the block header to open the interactive visual canvas modal.
+    </p>
+
+    <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>```excalidraw
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "newtbook",
+  "elements": [
+    {
+      "id": "box1",
+      "type": "rectangle",
+      "x": 40,
+      "y": 40,
+      "width": 140,
+      "height": 70,
+      "strokeColor": "#10b981",
+      "backgroundColor": "transparent",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "text1",
+      "type": "text",
+      "x": 65,
+      "y": 62,
+      "text": "Self-Hosted",
+      "fontSize": 18,
+      "fontFamily": 1,
+      "strokeColor": "#f5f5f4"
+    }
+  ]
+}
+```</code></pre>
+  </section>
+</div>

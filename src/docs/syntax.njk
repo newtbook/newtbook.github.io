@@ -1,0 +1,235 @@
+---
+layout: docs.njk
+title: "Markdown Syntax Reference — Newtbook"
+description: "Comprehensive syntax guide for typography, headings, interactive task checklists, wikilinks, frontmatter, and code fences in Newtbook."
+---
+
+<div class="space-y-12">
+  <!-- Doc Title -->
+  <div class="border-b border-[#24211e] pb-8">
+    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold mb-4">
+      <span>Obsidian-Compatible Live Preview</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      Markdown Syntax &amp; Formatting Reference
+    </h1>
+    <p class="mt-4 text-stone-400 text-lg leading-relaxed">
+      Newtbook features an Obsidian-compatible live preview editor powered by CodeMirror 6. Formatting tokens collapse seamlessly when reading and reveal instantly for editing when clicked.
+    </p>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="p-5 rounded-2xl bg-[#121110] border border-[#221f1d] text-sm">
+    <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 block mb-3">On This Page</span>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-stone-300">
+      <a href="#typography" class="hover:text-emerald-400">1. Typography &amp; Headings</a>
+      <a href="#inline-styling" class="hover:text-emerald-400">2. Inline Text Formatting</a>
+      <a href="#blockquotes-hr" class="hover:text-emerald-400">3. Blockquotes &amp; Rules</a>
+      <a href="#interactive-tasks" class="hover:text-emerald-400">4. Interactive Checklists</a>
+      <a href="#wikilinks" class="hover:text-emerald-400">5. Wikilinks &amp; Graph</a>
+      <a href="#codeblocks" class="hover:text-emerald-400">6. Codeblocks &amp; Syntax</a>
+      <a href="#frontmatter" class="hover:text-emerald-400">7. YAML Frontmatter Panel</a>
+      <a href="#attachments" class="hover:text-emerald-400">8. Media &amp; Images</a>
+    </div>
+  </div>
+
+  <!-- 1. Typography & Headings -->
+  <section id="typography" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">1. Typography &amp; Headings</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Use standard ATX `#` prefixes for headings. Newtbook applies distinct proportional typography scales:
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="p-4 rounded-xl bg-[#090807] border border-[#1f1c1a]">
+        <span class="text-xs font-mono text-stone-500 block mb-2">Raw Markdown Syntax</span>
+        <pre class="text-xs font-mono text-stone-300 overflow-x-auto"><code># Heading Level 1
+## Heading Level 2
+### Heading Level 3
+#### Heading Level 4
+##### Heading Level 5
+###### Heading Level 6</code></pre>
+      </div>
+      <div class="p-4 rounded-xl bg-[#141211] border border-[#24211e] flex flex-col justify-center space-y-2">
+        <span class="text-xs font-mono text-emerald-400 block mb-1">Live Preview Appearance</span>
+        <div class="text-2xl font-black text-white">Heading Level 1</div>
+        <div class="text-xl font-bold text-stone-100">Heading Level 2</div>
+        <div class="text-lg font-bold text-stone-200">Heading Level 3</div>
+        <div class="text-base font-semibold text-stone-300">Heading Level 4</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Inline Text Formatting -->
+  <section id="inline-styling" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">2. Inline Text Formatting</h2>
+    <div class="overflow-x-auto rounded-xl border border-[#221f1d] bg-[#121110]">
+      <table class="w-full text-left text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-[#221f1d] bg-[#181615] text-xs font-mono text-stone-400">
+            <th class="py-3 px-4">Style</th>
+            <th class="py-3 px-4">Syntax</th>
+            <th class="py-3 px-4">Rendered Result</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#1e1c1a] text-stone-300 text-xs sm:text-sm">
+          <tr>
+            <td class="py-3 px-4 font-semibold text-white">Bold</td>
+            <td class="py-3 px-4 font-mono text-emerald-400">**strong text**</td>
+            <td class="py-3 px-4 font-bold text-white">strong text</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-white">Italic</td>
+            <td class="py-3 px-4 font-mono text-emerald-400">*italic text* or _italic_</td>
+            <td class="py-3 px-4 italic text-stone-200">italic text</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-white">Bold &amp; Italic</td>
+            <td class="py-3 px-4 font-mono text-emerald-400">***emphasized***</td>
+            <td class="py-3 px-4 font-bold italic text-white">emphasized</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-white">Strikethrough</td>
+            <td class="py-3 px-4 font-mono text-emerald-400">~~completed task~~</td>
+            <td class="py-3 px-4 line-through text-stone-400">completed task</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-white">Inline Code</td>
+            <td class="py-3 px-4 font-mono text-emerald-400">`npm run build`</td>
+            <td class="py-3 px-4"><code class="px-1.5 py-0.5 rounded bg-[#1e1b19] border border-[#2e2a27] text-emerald-300 font-mono text-xs">npm run build</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Blockquotes & Horizontal Rules -->
+  <section id="blockquotes-hr" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">3. Blockquotes &amp; Section Dividers</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="p-4 rounded-xl bg-[#090807] border border-[#1f1c1a]">
+        <pre class="text-xs font-mono text-stone-300 overflow-x-auto"><code>> "Simplicity is prerequisite for reliability."
+> — Edsger W. Dijkstra
+
+---</code></pre>
+      </div>
+      <div class="p-4 rounded-xl bg-[#141211] border border-[#24211e] space-y-4">
+        <blockquote class="border-l-4 border-emerald-500 pl-4 py-1 italic text-stone-300 text-sm">
+          "Simplicity is prerequisite for reliability."<br />
+          <span class="text-xs text-stone-500 font-normal">— Edsger W. Dijkstra</span>
+        </blockquote>
+        <hr class="border-[#262320]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Tasks & Checkboxes -->
+  <section id="interactive-tasks" class="space-y-4">
+    <div class="flex items-center justify-between border-b border-[#24211e] pb-2">
+      <h2 class="text-2xl font-bold text-white">4. Interactive Checklists</h2>
+      <span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 border border-cyan-500/40 text-cyan-300">Click to Toggle</span>
+    </div>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Newtbook renders standard GitHub-flavored task lists with real-time interactivity. You can click any checkbox directly in live preview mode without entering raw markdown edit mode:
+    </p>
+
+    <div class="p-4 rounded-xl bg-[#090807] border border-[#1f1c1a]">
+      <pre class="text-xs font-mono text-stone-300 overflow-x-auto"><code>- [x] Initial design specification completed
+- [ ] Add offline diagram export button
+- [ ] Configure Tailscale mesh network
+  - [x] Install tailscale daemon
+  - [ ] Generate auth key</code></pre>
+    </div>
+
+    <div class="p-5 rounded-xl bg-[#141211] border border-[#24211e] space-y-2 text-sm">
+      <div class="flex items-center space-x-2.5 text-stone-400 line-through">
+        <input type="checkbox" checked disabled class="rounded border-emerald-500 text-emerald-500 accent-emerald-500" />
+        <span>Initial design specification completed</span>
+      </div>
+      <div class="flex items-center space-x-2.5 text-stone-200">
+        <input type="checkbox" disabled class="rounded border-stone-600 accent-emerald-500" />
+        <span>Add offline diagram export button</span>
+      </div>
+      <div class="flex items-center space-x-2.5 text-stone-200">
+        <input type="checkbox" disabled class="rounded border-stone-600 accent-emerald-500" />
+        <span>Configure Tailscale mesh network</span>
+      </div>
+      <div class="flex items-center space-x-2.5 text-stone-400 line-through pl-6">
+        <input type="checkbox" checked disabled class="rounded border-emerald-500 text-emerald-500 accent-emerald-500" />
+        <span>Install tailscale daemon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Wikilinks & Cross-Note Navigation -->
+  <section id="wikilinks" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">5. Bidirectional Wikilinks</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Link notes together using standard Obsidian wikilink syntax. Click any wikilink to instantly jump to that note.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="p-4 rounded-xl bg-[#090807] border border-[#1f1c1a]">
+        <span class="text-xs font-mono text-stone-500 block mb-2">Wikilink Syntax</span>
+        <pre class="text-xs font-mono text-stone-300 overflow-x-auto"><code>[[02 - Interactive Tasks]]
+[[07 - Diagrams & Visualizations|Diagram Engine]]
+[[Plugins/YouTube Integration|Video Embeds]]</code></pre>
+      </div>
+      <div class="p-4 rounded-xl bg-[#141211] border border-[#24211e] flex flex-col justify-center space-y-2 text-sm">
+        <span class="text-xs font-mono text-emerald-400 block mb-1">Rendered Links</span>
+        <span class="text-emerald-400 underline decoration-emerald-500/50 underline-offset-4 cursor-pointer font-medium">02 - Interactive Tasks</span>
+        <span class="text-emerald-400 underline decoration-emerald-500/50 underline-offset-4 cursor-pointer font-medium">Diagram Engine</span>
+        <span class="text-emerald-400 underline decoration-emerald-500/50 underline-offset-4 cursor-pointer font-medium">Video Embeds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Codeblocks & Syntax Highlighting -->
+  <section id="codeblocks" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">6. Codeblocks &amp; Syntax Highlighting</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Newtbook bundles high-performance syntax highlighters for Rust, TypeScript, JavaScript, Python, Bash, JSON, YAML, CSS, HTML, and Markdown. Each code block renders with an interactive language header:
+    </p>
+
+    <pre class="bg-[#090807] p-5 rounded-2xl border border-[#221f1d] text-xs font-mono text-stone-300 overflow-x-auto"><code>```rust
+use axum::{routing::get, Router};
+
+pub fn app() -> Router {
+    Router::new().route("/health", get(|| async { "OK" }))
+}
+```</code></pre>
+  </section>
+
+  <!-- 7. YAML Frontmatter -->
+  <section id="frontmatter" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">7. YAML Frontmatter Panel</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Notes support optional YAML frontmatter declared at the beginning of the note between triple-hyphen delimiters:
+    </p>
+
+    <pre class="bg-[#090807] p-5 rounded-2xl border border-[#221f1d] text-xs font-mono text-stone-300 overflow-x-auto"><code>---
+title: System Architecture & Design
+status: active
+tags:
+  - architecture
+  - backend
+  - rust
+author: David Sample
+created: 2026-10-17 14:00
+---</code></pre>
+    <p class="text-stone-400 text-xs leading-relaxed">
+      Newtbook parses frontmatter into an interactive header widget above the note with <strong>Inspect Mode</strong> (badges and formatted tags) and <strong>Edit Mode</strong> (raw YAML editing).
+    </p>
+  </section>
+
+  <!-- 8. Media & Attachments -->
+  <section id="attachments" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">8. Media &amp; Attachments</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Reference local files stored inside your vault's <code>assets/</code> directory with standard Markdown or wikilink image syntax:
+    </p>
+
+    <pre class="bg-[#090807] p-5 rounded-2xl border border-[#221f1d] text-xs font-mono text-stone-300 overflow-x-auto"><code>![Newtbook Architecture](/assets/architecture.png)
+![[assets/newtbook-logo.svg]]</code></pre>
+  </section>
+</div>

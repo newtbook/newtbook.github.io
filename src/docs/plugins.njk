@@ -1,0 +1,234 @@
+---
+layout: docs.njk
+title: "Building Plugins Guide — Newtbook Developer Reference"
+description: "Comprehensive developer reference for building full-stack Newtbook plugins: manifests, client codeblock renderers, custom page views, contextual page actions, and server background workers."
+---
+
+<div class="space-y-12">
+  <!-- Doc Title -->
+  <div class="border-b border-[#24211e] pb-8">
+    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-950/70 border border-amber-500/30 text-amber-400 font-mono text-xs font-semibold mb-4">
+      <span>Developer Architecture &amp; API Guide</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      Building Full-Stack Plugins for Newtbook
+    </h1>
+    <p class="mt-4 text-stone-400 text-lg leading-relaxed">
+      Newtbook features a hybrid plugin architecture allowing developers to extend both the browser editor experience and execute scheduled asynchronous server workers in Rust with automatic Git commit integration.
+    </p>
+  </div>
+
+  <!-- Anatomy of a Plugin -->
+  <section id="plugin-anatomy" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">1. Plugin Anatomy &amp; File Structure</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Plugins are stored in directories inside <code>~/.config/newtbook/plugins/&lt;plugin-id&gt;/</code>. A complete plugin structure contains:
+    </p>
+
+    <pre class="bg-[#090807] p-5 rounded-2xl border border-[#221f1d] text-xs font-mono text-stone-300 overflow-x-auto"><code>~/.config/newtbook/plugins/my-plugin/
+├── manifest.json       # Required: Manifest, metadata, settings schemas, and entry points
+├── client.js           # Optional: Frontend ES Module loaded automatically by browser
+├── worker.sh           # Optional: Server-side background worker (Bash, Python, Binary)
+└── showcase/           # Optional: Tutorial notes copied automatically into vault "Plugins/"
+    └── My Feature Guide.md</code></pre>
+  </section>
+
+  <!-- Manifest Specification -->
+  <section id="manifest" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">2. Manifest Specification (<code class="text-amber-400 font-mono">manifest.json</code>)</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      The <code>manifest.json</code> defines your plugin identity, client scripts, background worker schedule, and declarative GUI settings.
+    </p>
+
+    <pre class="bg-[#090807] p-5 rounded-2xl border border-[#221f1d] text-xs font-mono text-stone-300 overflow-x-auto"><code>{
+  "id": "youtube-embed",
+  "name": "YouTube Video Embedder",
+  "version": "1.0.0",
+  "description": "Embeds YouTube videos from markdown codeblocks with privacy options",
+  "client_entry": "client.js",
+  "server_entry": null,
+  "schedule_secs": null,
+  "auto_commit": false,
+  "settings": [
+    {
+      "key": "default_width",
+      "label": "Default Player Width",
+      "description": "Maximum width for embedded YouTube player in pixels",
+      "type": "number",
+      "scope": "global_with_override",
+      "default": 640,
+      "min": 240,
+      "max": 1920
+    },
+    {
+      "key": "privacy_enhanced",
+      "label": "Privacy-Enhanced Mode",
+      "description": "Use youtube-nocookie.com to prevent tracking cookies until playback",
+      "type": "boolean",
+      "scope": "global_with_override",
+      "default": true
+    },
+    {
+      "key": "channel_tag",
+      "label": "Vault Channel Filter",
+      "description": "Default channel tag filter for this notebook",
+      "type": "string",
+      "scope": "project_only",
+      "default": ""
+    }
+  ]
+}</code></pre>
+
+    <h3 class="text-base font-bold text-white mt-4">Setting Scope Policies</h3>
+    <div class="overflow-x-auto rounded-xl border border-[#221f1d] bg-[#121110]">
+      <table class="w-full text-left text-xs border-collapse font-sans">
+        <thead>
+          <tr class="border-b border-[#221f1d] bg-[#181615] font-mono text-stone-400">
+            <th class="py-2.5 px-4">Scope</th>
+            <th class="py-2.5 px-4">Behavior</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#1e1c1a] text-stone-300">
+          <tr>
+            <td class="py-2.5 px-4 font-mono text-amber-400">global_only</td>
+            <td class="py-2.5 px-4">Applies across all notebooks in <code>~/.config/newtbook/config.json</code>. Cannot be overridden per notebook.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-4 font-mono text-amber-400">global_with_override</td>
+            <td class="py-2.5 px-4">Configured globally by default, but individual notebook vaults can override with custom values in <code>.newtbook/notebook.json</code>.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-4 font-mono text-amber-400">project_only</td>
+            <td class="py-2.5 px-4">Scoped strictly to the current notebook vault. Useful for repository-specific filters, channels, or API keys.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Client-Side JavaScript API -->
+  <section id="client-api" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">3. Client-Side JavaScript API (<code class="text-amber-400 font-mono">window.newtbook</code>)</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Client scripts loaded via <code>client_entry</code> have access to the global <code>window.newtbook</code> API object:
+    </p>
+
+    <!-- 1. Codeblock Renderers -->
+    <div class="space-y-3 p-5 rounded-2xl bg-[#141211] border border-[#24211e]">
+      <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+        <span class="text-amber-400 font-mono">1.</span>
+        <span>Register Custom Markdown Codeblock Renderer</span>
+      </h3>
+      <p class="text-xs text-stone-400 leading-relaxed">
+        Intercepts custom fenced codeblocks and renders interactive DOM nodes in place of raw text:
+      </p>
+
+      <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>window.newtbook.registerCodeblockRenderer('youtube', (container, code) => {
+  const videoId = code.trim();
+  const width = window.newtbook.getSetting('default_width', 'youtube-embed') || 640;
+
+  container.innerHTML = `
+    &lt;div class="youtube-card" style="max-width: ${width}px;"&gt;
+      &lt;iframe src="https://www.youtube-nocookie.com/embed/${videoId}" allowfullscreen&gt;&lt;/iframe&gt;
+    &lt;/div&gt;
+  `;
+});</code></pre>
+    </div>
+
+    <!-- 2. Contextual Page Actions -->
+    <div class="space-y-3 p-5 rounded-2xl bg-[#141211] border border-[#24211e]">
+      <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+        <span class="text-amber-400 font-mono">2.</span>
+        <span>Register Contextual Page Action</span>
+      </h3>
+      <p class="text-xs text-stone-400 leading-relaxed">
+        Adds actions to the note kebab menu (⋮). Actions declare either <code>'read'</code> or <code>'readwrite'</code> permission:
+      </p>
+
+      <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>window.newtbook.registerPageAction({
+  id: 'add-audit-timestamp',
+  pluginId: 'my-audit-plugin',
+  label: 'Append Audit Timestamp',
+  access: 'readwrite', // Grants mutation helpers: updateFrontmatter, updateBody, updateContent
+  order: 10,
+  isVisible: (ctx) => ctx.frontmatter.status === 'review', // Conditionally visible
+  run: async (ctx) => {
+    // 1. Mutate frontmatter safely (preserves comments and format)
+    await ctx.updateFrontmatter({ audited_at: new Date().toISOString() });
+    
+    // 2. Or append to markdown body
+    await ctx.updateBody(ctx.body + "\n\n> Audited on " + new Date().toLocaleDateString());
+  }
+});</code></pre>
+    </div>
+
+    <!-- 3. Reactive Settings -->
+    <div class="space-y-3 p-5 rounded-2xl bg-[#141211] border border-[#24211e]">
+      <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+        <span class="text-amber-400 font-mono">3.</span>
+        <span>Settings Reading &amp; Change Subscriptions</span>
+      </h3>
+      <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>// Read current evaluated setting value (honoring global vs notebook overrides)
+const isPrivacyEnabled = window.newtbook.getSetting('privacy_enhanced', 'youtube-embed');
+
+// Subscribe to real-time changes made in the Settings Modal
+const unsubscribe = window.newtbook.onSettingChange('default_width', (newWidth, namespace) => {
+  if (!namespace || namespace === 'youtube-embed') {
+    document.querySelectorAll('.youtube-card').forEach(el => el.style.maxWidth = `${newWidth}px`);
+  }
+});</code></pre>
+    </div>
+  </section>
+
+  <!-- Server-Side Background Workers -->
+  <section id="server-workers" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">4. Server-Side Background Workers</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Server plugins execute in the background at scheduled intervals without blocking interactive web requests. If <code>auto_commit: true</code> is declared, Newtbook automatically commits and pushes note modifications to your remote Git repository:
+    </p>
+
+    <div class="p-5 rounded-2xl bg-[#141211] border border-[#24211e] space-y-3">
+      <div class="flex items-center space-x-2 text-xs font-mono text-amber-400">
+        <span>Environment Variables passed to worker script:</span>
+      </div>
+      <ul class="text-xs font-mono text-stone-300 space-y-1.5 pl-4 list-disc">
+        <li><code class="text-emerald-400">NEWTBOOK_VAULT_PATH</code>: Absolute path to the active notebook root directory.</li>
+        <li><code class="text-emerald-400">NEWTBOOK_PLUGIN_DIR</code>: Absolute path to the plugin's install directory.</li>
+      </ul>
+
+      <div class="mt-4">
+        <span class="text-xs font-mono text-stone-400 block mb-2">Example worker script (<code>worker.sh</code>):</span>
+        <pre class="bg-[#090807] p-4 rounded-xl border border-[#1f1c1a] text-xs font-mono text-stone-300 overflow-x-auto"><code>#!/bin/sh
+set -e
+
+# Fetch latest weather or external metrics
+TODAY=$(date +%Y-%m-%d)
+DAILY_NOTE="$NEWTBOOK_VAULT_PATH/Daily/$TODAY.md"
+
+if [ -f "$DAILY_NOTE" ]; then
+  echo "- Background worker verified daily log: $(date)" >> "$DAILY_NOTE"
+fi
+
+# Exit with code 0 to trigger Git auto-commit if enabled</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Error Logging & Isolation -->
+  <section id="error-handling" class="space-y-4">
+    <h2 class="text-2xl font-bold text-white border-b border-[#24211e] pb-2">5. Error Isolation &amp; Logging</h2>
+    <p class="text-stone-300 text-sm leading-relaxed">
+      Newtbook isolates client plugins to protect user notes from data loss or application crashes:
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div class="p-4 rounded-xl bg-[#121110] border border-[#24211e]">
+        <h4 class="font-bold text-amber-400 mb-1">Server Log Endpoint</h4>
+        <p class="text-stone-400">Plugins can report errors to <code>POST /api/plugins/:id/logs</code> with JSON payload <code>{ level, message, stack, note_path }</code>, forwarding errors into the Rust backend stdout.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-[#121110] border border-[#24211e]">
+        <h4 class="font-bold text-amber-400 mb-1">Crash Prevention</h4>
+        <p class="text-stone-400">If a page action rejects or throws an uncaught error, Newtbook captures the exception, presents a non-fatal UI toast, and keeps the document open safely.</p>
+      </div>
+    </div>
+  </section>
+</div>
