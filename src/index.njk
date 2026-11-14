@@ -60,7 +60,7 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
 
           <!-- App Screenshot Preview -->
           <img 
-            src="/assets/screenshots/dashboard-full.png" 
+            src="/assets/screenshots/screen-dashboard.png" 
             alt="Newtbook Live Preview Editor Interface" 
             class="w-full h-auto object-cover transform hover:scale-[1.01] transition-transform duration-500"
             loading="eager"
@@ -104,7 +104,7 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
     </div>
 
     <!-- Product Walkthrough Gallery -->
-    <div class="space-y-20">
+    <div class="space-y-24">
       <!-- Item 1: Live Preview & Diagrams -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-4">
@@ -133,9 +133,9 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
           </ul>
         </div>
         <div class="lg:col-span-7">
-          <div class="rounded-xl overflow-hidden border border-[#2e2b29] bg-[#121110] shadow-2xl p-2">
+          <div class="rounded-xl overflow-hidden border border-[#2e2b29] bg-[#121110] shadow-2xl p-2 group hover:border-emerald-500/30 transition-colors">
             <img 
-              src="/assets/screenshots/focus-diagrams.png" 
+              src="/assets/screenshots/feature-diagrams.png" 
               alt="Mermaid & Graphviz Diagrams Rendered in Newtbook" 
               class="rounded-lg w-full h-auto object-cover border border-[#24211e]"
             />
@@ -146,9 +146,9 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
       <!-- Item 2: Code Highlighting & Typography -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 order-2 lg:order-1">
-          <div class="rounded-xl overflow-hidden border border-[#2e2b29] bg-[#121110] shadow-2xl p-2">
+          <div class="rounded-xl overflow-hidden border border-[#2e2b29] bg-[#121110] shadow-2xl p-2 group hover:border-teal-500/30 transition-colors">
             <img 
-              src="/assets/screenshots/focus-code.png" 
+              src="/assets/screenshots/feature-code.png" 
               alt="Multi-language code block header and syntax highlighting" 
               class="rounded-lg w-full h-auto object-cover border border-[#24211e]"
             />
@@ -171,11 +171,87 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
             </li>
             <li class="flex items-center space-x-2">
               <span class="text-teal-400 font-bold">✓</span>
-              <span><strong>Frontmatter Panel:</strong> Structured YAML inspection with seamless view/edit toggle.</span>
+              <span><strong>Snug Line Height:</strong> Designed for compact, readable code blocks without vertical waste.</span>
             </li>
             <li class="flex items-center space-x-2">
               <span class="text-teal-400 font-bold">✓</span>
-              <span><strong>Interactive Checklists:</strong> Clickable task lists with instant live updates.</span>
+              <span><strong>Fence Reveal:</strong> Raw markdown tokens appear seamlessly when your cursor enters the fence.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Item 3: Frontmatter Panel & Metadata -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="px-2.5 py-1 rounded-md bg-amber-950/70 border border-amber-500/30 text-amber-400 font-mono text-xs font-semibold">
+            Knowledge Organization
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Structured Frontmatter &amp; Tag Indexing
+          </h3>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            Manage tags, aliases, authors, and note statuses without manual YAML formatting headache. Toggle between a structured metadata inspector and raw YAML source editing at any time.
+          </p>
+          <ul class="space-y-2.5 text-xs text-stone-300">
+            <li class="flex items-center space-x-2">
+              <span class="text-amber-400 font-bold">✓</span>
+              <span><strong>Dual View/Edit Modes:</strong> Seamlessly switch between structured pills and raw YAML text.</span>
+            </li>
+            <li class="flex items-center space-x-2">
+              <span class="text-amber-400 font-bold">✓</span>
+              <span><strong>Vault-Wide Tag Aggregation:</strong> Automatically builds a real-time tag index in the sidebar.</span>
+            </li>
+            <li class="flex items-center space-x-2">
+              <span class="text-amber-400 font-bold">✓</span>
+              <span><strong>Obsidian Compatibility:</strong> 100% interoperable with Obsidian vault properties.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="rounded-xl overflow-hidden border border-[#2e2b29] bg-[#121110] shadow-2xl p-2 group hover:border-amber-500/30 transition-colors">
+            <img 
+              src="/assets/screenshots/feature-frontmatter.png" 
+              alt="Interactive Frontmatter and Metadata Panel in Newtbook" 
+              class="rounded-lg w-full h-auto object-cover border border-[#24211e]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4: Interactive Tasks & Bidirectional Wikilinks -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <div class="rounded-xl overflow-hidden border border-[#2e2b29] bg-[#121110] shadow-2xl p-2 group hover:border-cyan-500/30 transition-colors">
+            <img 
+              src="/assets/screenshots/feature-tasks.png" 
+              alt="Interactive Checklists and Wikilinks in Newtbook" 
+              class="rounded-lg w-full h-auto object-cover border border-[#24211e]"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4 order-1 lg:order-2">
+          <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-semibold">
+            Productivity &amp; Linking
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Interactive Checklists &amp; Wikilinks
+          </h3>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            Turn your notes into actionable roadmaps. Check and uncheck tasks directly in live preview without entering edit mode, and link concepts together with bidirectional wikilinks.
+          </p>
+          <ul class="space-y-2.5 text-xs text-stone-300">
+            <li class="flex items-center space-x-2">
+              <span class="text-cyan-400 font-bold">✓</span>
+              <span><strong>Interactive Task Checkboxes:</strong> Click anywhere on a checkbox to toggle state in real time.</span>
+            </li>
+            <li class="flex items-center space-x-2">
+              <span class="text-cyan-400 font-bold">✓</span>
+              <span><strong>Wikilink Navigation:</strong> Seamless jumping between notes via <code class="text-cyan-300">[[target]]</code> or <code class="text-cyan-300">[[target|alias]]</code>.</span>
+            </li>
+            <li class="flex items-center space-x-2">
+              <span class="text-cyan-400 font-bold">✓</span>
+              <span><strong>Instant File Sync:</strong> In-memory and disk updates synchronized via background file watching.</span>
             </li>
           </ul>
         </div>
