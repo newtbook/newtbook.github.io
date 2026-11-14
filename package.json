@@ -1,0 +1,31 @@
+{
+  "name": "newtbook-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official website and documentation for Newtbook",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/css/tailwind.css -o ./_site/css/style.css --minify",
+    "watch:css": "tailwindcss -i ./src/css/tailwind.css -o ./_site/css/style.css --watch",
+    "build:11ty": "eleventy",
+    "watch:11ty": "eleventy --watch",
+    "build": "npm run build:11ty && npm run build:css",
+    "start": "npm run build:11ty && (npm run watch:css & eleventy --serve)"
+  },
+  "keywords": [
+    "newtbook",
+    "markdown",
+    "notes",
+    "11ty",
+    "static-site"
+  ],
+  "author": "Newtbook Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "puppeteer": "^25.17.0",
+    "tailwindcss": "^3.4.14"
+  }
+}

@@ -815,3 +815,4 @@ FodyWeavers.xsd
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/git,osx,vim,emacs,linux,rider,windows,textmate,notepadpp,terraform,sublimetext,intellij+all,visualstudio,visualstudiocode,nextjs
+_site/
