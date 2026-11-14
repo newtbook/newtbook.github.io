@@ -25,8 +25,10 @@
         <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">Newtbook</span>
       </a>
 
+      <!-- Desktop Navigation Links -->
       <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-300">
         <a href="#features" class="hover:text-emerald-400 transition-colors">Features</a>
+        <a href="#diagram-carousel-section" class="hover:text-emerald-400 transition-colors">Diagrams</a>
         <a href="#mobile" class="hover:text-emerald-400 transition-colors">Mobile</a>
         <a href="#comparison" class="hover:text-emerald-400 transition-colors">Comparison</a>
         <a href="#quickstart" class="hover:text-emerald-400 transition-colors">Quickstart</a>
@@ -37,8 +39,39 @@
       </nav>
 
       <div class="flex items-center space-x-3">
-        <a href="#quickstart" class="inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-400 text-stone-950 transition-all shadow-md shadow-emerald-950/40">
+        <a href="#quickstart" class="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-400 text-stone-950 transition-all shadow-md shadow-emerald-950/40">
           Get Started
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-lg bg-[#1a1816] border border-[#2e2b28] text-stone-300 hover:text-white hover:bg-[#24211e] transition-colors"
+          aria-label="Toggle mobile menu"
+          id="mobile-menu-btn"
+        >
+          <svg id="hamburger-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-down Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#292524] bg-[#0c0a09]/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-2">
+      <a href="#features" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-white hover:bg-[#1a1816] transition">Features</a>
+      <a href="#diagram-carousel-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-white hover:bg-[#1a1816] transition">Native Diagrams</a>
+      <a href="#mobile" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-white hover:bg-[#1a1816] transition">Mobile Experience</a>
+      <a href="#comparison" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-white hover:bg-[#1a1816] transition">Comparison Table</a>
+      <a href="#quickstart" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-emerald-400 hover:bg-[#1a1816] transition">Quickstart Guide</a>
+      <a href="https://github.com/dsample/newtbook" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm font-medium text-stone-400 hover:text-white hover:bg-[#1a1816] transition">GitHub Repository ↗</a>
+      <div class="pt-2">
+        <a href="#quickstart" onclick="toggleMobileMenu()" class="w-full inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-400 text-stone-950 transition shadow-md">
+          Get Started Free
         </a>
       </div>
     </div>
@@ -75,8 +108,28 @@
     </div>
   </footer>
 
-  <!-- Interactive Carousel Script -->
+  <!-- Interactive Scripts -->
   <script>
+    // 1. Mobile Navigation Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('hamburger-icon');
+      const close = document.getElementById('close-icon');
+      if (menu) {
+        const isHidden = menu.classList.contains('hidden');
+        if (isHidden) {
+          menu.classList.remove('hidden');
+          ham?.classList.add('hidden');
+          close?.classList.remove('hidden');
+        } else {
+          menu.classList.add('hidden');
+          ham?.classList.remove('hidden');
+          close?.classList.add('hidden');
+        }
+      }
+    }
+
+    // 2. Interactive Diagram Carousel
     const diagramTabs = ['mermaid', 'graphviz', 'chart', 'excalidraw'];
     let currentTabIndex = 0;
     let autoCycleTimer = null;
@@ -105,10 +158,86 @@
       });
     }
 
-    // Auto-cycle gently every 6 seconds unless paused/clicked
+    // Auto-cycle gently every 7 seconds unless paused/clicked
     autoCycleTimer = setInterval(() => {
       currentTabIndex = (currentTabIndex + 1) % diagramTabs.length;
       setDiagramTab(diagramTabs[currentTabIndex], false);
+    }, 7000);
+
+    // 3. Mobile Feature Phone Screenshot Switcher
+    const mobileFeatures = [
+      {
+        id: 0,
+        img: '/assets/screenshots/mobile-checklists.png',
+        title: 'Checklists & Wikilinks',
+        badge: 'Touch-Optimized Live Preview'
+      },
+      {
+        id: 1,
+        img: '/assets/screenshots/mobile-lightbox.png',
+        title: 'Diagram Lightbox',
+        badge: 'Mermaid Pan & Pinch Zoom'
+      },
+      {
+        id: 2,
+        img: '/assets/screenshots/mobile-remote.png',
+        title: 'Sidebar & Drawer',
+        badge: 'Tailscale & LAN Vault Access'
+      },
+      {
+        id: 3,
+        img: '/assets/screenshots/mobile-git.png',
+        title: 'Mobile Git Sync',
+        badge: 'Clean Branch & Commit Status'
+      }
+    ];
+
+    let currentMobileIndex = 0;
+    let mobileTimer = null;
+
+    function setMobileFeature(idx, userInteracted = true) {
+      if (userInteracted && mobileTimer) {
+        clearInterval(mobileTimer);
+        mobileTimer = null;
+      }
+
+      currentMobileIndex = idx;
+      const feat = mobileFeatures[idx];
+      const imgEl = document.getElementById('mobile-phone-screen');
+      const badgeEl = document.getElementById('mobile-screen-badge');
+      const titleEl = document.getElementById('mobile-screen-title');
+
+      if (imgEl && feat) {
+        imgEl.style.opacity = '0.3';
+        setTimeout(() => {
+          imgEl.src = feat.img;
+          imgEl.style.opacity = '1';
+        }, 150);
+      }
+
+      if (badgeEl && feat) badgeEl.textContent = feat.badge;
+      if (titleEl && feat) titleEl.textContent = feat.title;
+
+      // Update card active styles
+      for (let i = 0; i < mobileFeatures.length; i++) {
+        const card = document.getElementById(`mobile-feat-${i}`);
+        const indicator = document.getElementById(`mobile-indicator-${i}`);
+        if (i === idx) {
+          card?.classList.add('border-emerald-500/80', 'bg-[#181615]', 'shadow-lg', 'shadow-emerald-950/20');
+          card?.classList.remove('border-[#221f1d]', 'bg-[#121110]');
+          if (indicator) indicator.style.opacity = '1';
+        } else {
+          card?.classList.remove('border-emerald-500/80', 'bg-[#181615]', 'shadow-lg', 'shadow-emerald-950/20');
+          card?.classList.add('border-[#221f1d]', 'bg-[#121110]');
+          if (indicator) indicator.style.opacity = '0';
+        }
+      }
+    }
+
+    // Auto-cycle mobile features every 6 seconds unless clicked
+    mobileTimer = setInterval(() => {
+      currentMobileIndex = (currentMobileIndex + 1) % mobileFeatures.length;
+      setMobileFeature(currentMobileIndex, false);
     }, 6000);
   </script>
 </body>

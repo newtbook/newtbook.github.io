@@ -277,39 +277,113 @@ options:
             </div>
           </div>
 
-          <!-- Panel 4: Excalidraw -->
-          <div id="diagram-panel-excalidraw" class="diagram-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <!-- Left: Syntax Example -->
-            <div class="lg:col-span-5 space-y-4">
-              <div class="flex items-center justify-between border-b border-[#24211e] pb-3">
-                <span class="text-xs font-mono font-semibold text-purple-400">Markdown Source</span>
-                <span class="text-[11px] text-stone-500 font-mono">```excalidraw</span>
+          <!-- Panel 4: Excalidraw (Code + Note Render + Visual Whiteboard Editor) -->
+          <div id="diagram-panel-excalidraw" class="diagram-panel hidden space-y-6">
+            <!-- Header explanation with badge -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#24211e] pb-4">
+              <div>
+                <span class="text-xs font-mono font-semibold text-purple-400">```excalidraw • Visual Whiteboard &amp; Code Hybrid</span>
+                <p class="text-xs text-stone-400 mt-1">
+                  Newtbook treats hand-drawn sketches as first-class citizens. Edit via raw JSON scene source, view crisp inline SVGs, or open the interactive visual drawing canvas to sketch shapes directly into your notes.
+                </p>
               </div>
-              <p class="text-xs text-stone-400">Hand-drawn sketchy diagrams rendered to SVG, with a visual whiteboard scene editor modal.</p>
-              <pre class="bg-[#090807] p-4 rounded-xl border border-[#221f1d] text-xs font-mono text-purple-300/90 leading-relaxed overflow-x-auto"><code>```excalidraw
+              <div class="flex items-center space-x-2 shrink-0">
+                <span class="px-2.5 py-1 rounded bg-purple-950/70 border border-purple-500/30 text-purple-300 font-mono text-[11px] font-medium">
+                  3-Way Synced Workflow
+                </span>
+              </div>
+            </div>
+
+            <!-- 3 Columns: 1. Code Syntax, 2. Rendered Note Output, 3. Visual Editor Interface -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+              <!-- Col 1: Syntax Example -->
+              <div class="flex flex-col rounded-xl border border-[#262321] bg-[#0c0a09] p-4 shadow-xl">
+                <div class="flex items-center justify-between border-b border-[#201d1b] pb-2.5 mb-3">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                    <span class="text-xs font-mono font-bold text-stone-200">1. Markdown Syntax</span>
+                  </div>
+                  <span class="text-[10px] font-mono text-purple-400 uppercase tracking-wider">Raw Scene JSON</span>
+                </div>
+                <p class="text-[11px] text-stone-400 mb-3">Fenced code block storing sketch coordinates, colors, and roughness.</p>
+                <div class="flex-1 bg-[#070605] p-3 rounded-lg border border-[#1c1917] overflow-x-auto text-[11px] font-mono text-purple-300/90 leading-relaxed max-h-[300px]">
+                  <pre><code>```excalidraw
 {
   "type": "excalidraw",
   "elements": [
-    { "type": "rectangle", "strokeColor": "#10b981", ... },
-    { "type": "text", "text": "Markdown", ... },
-    { "type": "arrow", "points": [[0,0], [100,0]], ... },
-    { "type": "rectangle", "strokeColor": "#3b82f6", ... }
+    {
+      "type": "rectangle",
+      "x": 40, "y": 40,
+      "width": 120, "height": 60,
+      "strokeColor": "#38bdf8",
+      "backgroundColor": "#38bdf822",
+      "roughness": 1.2
+    },
+    {
+      "type": "arrow",
+      "points": [[0,0], [90,0]],
+      "strokeColor": "#c084fc"
+    },
+    {
+      "type": "ellipse",
+      "x": 250, "y": 40,
+      "width": 100, "height": 60,
+      "strokeColor": "#4ade80"
+    }
   ]
 }
 ```</code></pre>
-              <div class="pt-2 flex items-center space-x-4 text-xs text-stone-400">
-                <span class="flex items-center space-x-1.5"><span class="text-purple-400 font-bold">✓</span><span>Lightweight SVG preview</span></span>
-                <span class="flex items-center space-x-1.5"><span class="text-purple-400 font-bold">✓</span><span>"Edit Drawing" whiteboard modal</span></span>
+                </div>
+                <div class="pt-3 mt-3 border-t border-[#1a1816] flex items-center justify-between text-[11px] text-stone-400">
+                  <span class="flex items-center space-x-1"><span class="text-purple-400">✓</span><span>Human-readable JSON</span></span>
+                  <span class="flex items-center space-x-1"><span class="text-purple-400">✓</span><span>Git diff friendly</span></span>
+                </div>
               </div>
-            </div>
-            <!-- Right: Actual Rendered Screenshot -->
-            <div class="lg:col-span-7">
-              <div class="rounded-xl overflow-hidden border border-[#262321] bg-[#0c0a09] shadow-xl p-2 group">
-                <img 
-                  src="/assets/screenshots/diagram-excalidraw.png" 
-                  alt="Live Rendered Excalidraw Sketch in Newtbook" 
-                  class="rounded-lg w-full h-auto object-cover border border-[#201d1b]"
-                />
+
+              <!-- Col 2: Live Note Render -->
+              <div class="flex flex-col rounded-xl border border-[#262321] bg-[#0c0a09] p-4 shadow-xl">
+                <div class="flex items-center justify-between border-b border-[#201d1b] pb-2.5 mb-3">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-xs font-mono font-bold text-stone-200">2. Rendered Note Output</span>
+                  </div>
+                  <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">Inline SVG</span>
+                </div>
+                <p class="text-[11px] text-stone-400 mb-3">Rendered directly inside your note flow using lightweight RoughJS vector graphics.</p>
+                <div class="flex-1 flex items-center justify-center rounded-lg border border-[#201d1b] bg-[#121110] overflow-hidden p-2">
+                  <img 
+                    src="/assets/screenshots/diagram-excalidraw.png" 
+                    alt="Live Rendered Excalidraw Sketch in Newtbook Note" 
+                    class="rounded w-full h-auto object-contain"
+                  />
+                </div>
+                <div class="pt-3 mt-3 border-t border-[#1a1816] flex items-center justify-between text-[11px] text-stone-400">
+                  <span class="flex items-center space-x-1"><span class="text-emerald-400">✓</span><span>Zero CDN runtime</span></span>
+                  <span class="flex items-center space-x-1"><span class="text-emerald-400">✓</span><span>One-click SVG copy</span></span>
+                </div>
+              </div>
+
+              <!-- Col 3: Visual Whiteboard Editor Interface -->
+              <div class="flex flex-col rounded-xl border border-purple-500/40 bg-[#0c0a09] p-4 shadow-xl ring-1 ring-purple-500/20">
+                <div class="flex items-center justify-between border-b border-[#201d1b] pb-2.5 mb-3">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                    <span class="text-xs font-mono font-bold text-white">3. Visual Whiteboard Editor</span>
+                  </div>
+                  <span class="text-[10px] font-mono text-purple-300 uppercase tracking-wider font-semibold">Interactive Canvas</span>
+                </div>
+                <p class="text-[11px] text-stone-400 mb-3">Click "Edit Drawing" in note header to draw shapes, lines, arrows &amp; text visually on a canvas.</p>
+                <div class="flex-1 flex items-center justify-center rounded-lg border border-[#201d1b] bg-[#121110] overflow-hidden p-1">
+                  <img 
+                    src="/assets/screenshots/diagram-excalidraw-editor.png" 
+                    alt="Visual Excalidraw Whiteboard Editor Interface in Newtbook" 
+                    class="rounded w-full h-auto object-cover shadow-inner"
+                  />
+                </div>
+                <div class="pt-3 mt-3 border-t border-[#1a1816] flex items-center justify-between text-[11px] text-stone-400">
+                  <span class="flex items-center space-x-1"><span class="text-purple-400">✓</span><span>Drawing canvas &amp; tools</span></span>
+                  <span class="flex items-center space-x-1"><span class="text-purple-400">✓</span><span>Auto-saves to note</span></span>
+                </div>
               </div>
             </div>
           </div>
@@ -449,62 +523,99 @@ options:
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <!-- Left: Mobile Feature Explanations -->
-      <div class="lg:col-span-6 space-y-8">
+      <!-- Left: Interactive Mobile Feature Selector Cards -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="flex items-center justify-between text-xs text-stone-400 mb-1">
+          <span>Tap any mobile feature to preview in device:</span>
+          <span class="text-emerald-400 font-mono">4 previews</span>
+        </div>
+
         <!-- Feature 1: Touch-Optimized Live Preview -->
-        <div class="flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-emerald-500/30 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+        <button
+          type="button"
+          onclick="setMobileFeature(0)"
+          id="mobile-feat-0"
+          class="w-full text-left flex items-start space-x-4 p-5 rounded-2xl bg-[#181615] border border-emerald-500/80 shadow-lg shadow-emerald-950/20 transition-all cursor-pointer group"
+        >
+          <div class="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
           </div>
-          <div>
-            <h3 class="text-base font-bold text-white mb-1">Touch-Optimized Checklists &amp; Wikilinks</h3>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">Touch-Optimized Checklists &amp; Wikilinks</h3>
+              <span id="mobile-indicator-0" class="w-2.5 h-2.5 rounded-full bg-emerald-400 opacity-100 transition-opacity"></span>
+            </div>
             <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
               Check off tasks on the move with generous touch targets. Tap wikilinks to jump between documents instantly with zero page reloads.
             </p>
           </div>
-        </div>
+        </button>
 
         <!-- Feature 2: Responsive Diagram Lightbox -->
-        <div class="flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-teal-500/30 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-teal-950/60 border border-teal-500/30 flex items-center justify-center text-teal-400 shrink-0">
+        <button
+          type="button"
+          onclick="setMobileFeature(1)"
+          id="mobile-feat-1"
+          class="w-full text-left flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-teal-500/30 transition-all cursor-pointer group"
+        >
+          <div class="w-10 h-10 rounded-xl bg-teal-950/60 border border-teal-500/30 flex items-center justify-center text-teal-400 shrink-0 group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
           </div>
-          <div>
-            <h3 class="text-base font-bold text-white mb-1">Pinch &amp; Pan Diagram Lightboxes</h3>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white mb-1 group-hover:text-teal-400 transition-colors">Pinch &amp; Pan Diagram Lightboxes</h3>
+              <span id="mobile-indicator-1" class="w-2.5 h-2.5 rounded-full bg-teal-400 opacity-0 transition-opacity"></span>
+            </div>
             <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
               Complex Mermaid architectures and Graphviz trees fit naturally on smaller screens. Tap "Zoom" to view full-scale SVGs with smooth drag-to-pan touch gestures.
             </p>
           </div>
-        </div>
+        </button>
 
         <!-- Feature 3: One-Tap Remote Access (Tailscale & LAN) -->
-        <div class="flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-cyan-500/30 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+        <button
+          type="button"
+          onclick="setMobileFeature(2)"
+          id="mobile-feat-2"
+          class="w-full text-left flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-cyan-500/30 transition-all cursor-pointer group"
+        >
+          <div class="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
           </div>
-          <div>
-            <h3 class="text-base font-bold text-white mb-1">Tailscale &amp; WireGuard Ready</h3>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">Tailscale &amp; WireGuard Ready</h3>
+              <span id="mobile-indicator-2" class="w-2.5 h-2.5 rounded-full bg-cyan-400 opacity-0 transition-opacity"></span>
+            </div>
             <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
-              Host Newtbook on your home server or Raspberry Pi and open it securely on your smartphone via Tailscale or local Wi-Fi. Add it to your home screen as a PWA for an app-like experience.
+              Host Newtbook on your home server or Raspberry Pi and open it securely on your smartphone via Tailscale or local Wi-Fi. Add it to your home screen as a PWA.
             </p>
           </div>
-        </div>
+        </button>
 
         <!-- Feature 4: Bottom Git Status Bar -->
-        <div class="flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-purple-500/30 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+        <button
+          type="button"
+          onclick="setMobileFeature(3)"
+          id="mobile-feat-3"
+          class="w-full text-left flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-purple-500/30 transition-all cursor-pointer group"
+        >
+          <div class="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           </div>
-          <div>
-            <h3 class="text-base font-bold text-white mb-1">Mobile Git Sync Status</h3>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white mb-1 group-hover:text-purple-400 transition-colors">Mobile Git Sync Status</h3>
+              <span id="mobile-indicator-3" class="w-2.5 h-2.5 rounded-full bg-purple-400 opacity-0 transition-opacity"></span>
+            </div>
             <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
-              Always know when your notes are committed and synchronized. The bottom status bar shows sync states, pending changes, and allows quick manual commits directly from mobile.
+              Always know when your notes are committed and synchronized. The bottom status bar shows sync states, branch info, and pending commits directly from mobile.
             </p>
           </div>
-        </div>
+        </button>
       </div>
 
-      <!-- Right: Stylized Smartphone Mockup Showcase -->
+      <!-- Right: Interactive Smartphone Mockup Showcase -->
       <div class="lg:col-span-6 flex justify-center">
         <div class="relative w-full max-w-[340px]">
           <!-- Glow Accent -->
@@ -518,12 +629,15 @@ options:
                 <div class="w-20 h-4 bg-black rounded-full"></div>
               </div>
 
-              <!-- Phone Screen Content (Actual Mobile Rendered Screenshot) -->
-              <img 
-                src="/assets/screenshots/mobile-diagram-view.png" 
-                alt="Newtbook Mobile Experience running in smartphone browser" 
-                class="w-full h-auto object-cover select-none"
-              />
+              <!-- Phone Screen Content (Swappable Screenshot) -->
+              <div class="relative overflow-hidden bg-black aspect-[390/780]">
+                <img 
+                  id="mobile-phone-screen"
+                  src="/assets/screenshots/mobile-checklists.png" 
+                  alt="Newtbook Mobile Experience running in smartphone browser" 
+                  class="w-full h-full object-cover select-none transition-opacity duration-200"
+                />
+              </div>
 
               <!-- Bottom Home Indicator Bar -->
               <div class="h-5 w-full bg-[#141211] flex items-center justify-center">
@@ -532,10 +646,10 @@ options:
             </div>
           </div>
 
-          <!-- Floating Badge -->
-          <div class="absolute -bottom-4 -right-4 px-4 py-2 rounded-xl bg-[#181614]/95 border border-[#383330] backdrop-blur-md shadow-xl text-left">
-            <p class="text-[10px] uppercase font-bold text-emerald-400">PWA Compatible</p>
-            <p class="text-xs font-semibold text-white">Add to Home Screen</p>
+          <!-- Floating Badge Reflecting Active Feature -->
+          <div class="absolute -bottom-4 -right-4 px-4 py-2.5 rounded-xl bg-[#181614]/95 border border-[#383330] backdrop-blur-md shadow-xl text-left transition-all">
+            <p id="mobile-screen-badge" class="text-[10px] uppercase font-bold text-emerald-400">Touch-Optimized Live Preview</p>
+            <p id="mobile-screen-title" class="text-xs font-semibold text-white">Checklists &amp; Wikilinks</p>
           </div>
         </div>
       </div>
@@ -639,9 +753,19 @@ options:
       </p>
     </div>
 
+    <!-- Mobile Horizontal Scroll Hint -->
+    <div class="flex items-center justify-between text-xs text-stone-400 mb-3 px-1 md:hidden">
+      <span class="flex items-center space-x-1.5">
+        <span>←</span>
+        <span>Swipe horizontally to compare</span>
+        <span>→</span>
+      </span>
+      <span class="text-emerald-400 font-mono text-[11px] bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded">5 platforms</span>
+    </div>
+
     <!-- Comparison Table Wrapper -->
     <div class="overflow-x-auto rounded-2xl border border-[#292524] bg-[#121110] shadow-2xl">
-      <table class="w-full text-left border-collapse text-sm">
+      <table class="w-full min-w-[680px] text-left border-collapse text-sm">
         <thead>
           <tr class="border-b border-[#292524] bg-[#181615]">
             <th class="py-5 px-6 font-semibold text-stone-300 w-1/4">Feature / Dimension</th>
