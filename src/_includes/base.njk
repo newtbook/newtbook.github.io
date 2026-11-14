@@ -74,5 +74,42 @@
       <p class="text-xs text-stone-500">&copy; 2026 Newtbook. 100% Offline-First.</p>
     </div>
   </footer>
+
+  <!-- Interactive Carousel Script -->
+  <script>
+    const diagramTabs = ['mermaid', 'graphviz', 'chart', 'excalidraw'];
+    let currentTabIndex = 0;
+    let autoCycleTimer = null;
+
+    function setDiagramTab(tabName, userInteracted = true) {
+      if (userInteracted && autoCycleTimer) {
+        clearInterval(autoCycleTimer);
+        autoCycleTimer = null;
+      }
+
+      currentTabIndex = diagramTabs.indexOf(tabName);
+
+      diagramTabs.forEach(name => {
+        const btn = document.getElementById(`tab-btn-${name}`);
+        const panel = document.getElementById(`diagram-panel-${name}`);
+        
+        if (name === tabName) {
+          panel?.classList.remove('hidden');
+          btn?.classList.add('bg-emerald-500', 'text-stone-950', 'shadow-md', 'shadow-emerald-950/50');
+          btn?.classList.remove('text-stone-400', 'hover:text-white', 'hover:bg-[#201d1b]');
+        } else {
+          panel?.classList.add('hidden');
+          btn?.classList.remove('bg-emerald-500', 'text-stone-950', 'shadow-md', 'shadow-emerald-950/50');
+          btn?.classList.add('text-stone-400', 'hover:text-white', 'hover:bg-[#201d1b]');
+        }
+      });
+    }
+
+    // Auto-cycle gently every 6 seconds unless paused/clicked
+    autoCycleTimer = setInterval(() => {
+      currentTabIndex = (currentTabIndex + 1) % diagramTabs.length;
+      setDiagramTab(diagramTabs[currentTabIndex], false);
+    }, 6000);
+  </script>
 </body>
 </html>
