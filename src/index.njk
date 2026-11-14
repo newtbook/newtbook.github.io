@@ -572,7 +572,7 @@ options:
           </div>
         </button>
 
-        <!-- Feature 3: One-Tap Remote Access (Tailscale & LAN) -->
+        <!-- Feature 3: Responsive Navbar & Slide-Out Vault Drawer -->
         <button
           type="button"
           onclick="setMobileFeature(2)"
@@ -580,15 +580,15 @@ options:
           class="w-full text-left flex items-start space-x-4 p-5 rounded-2xl bg-[#121110] border border-[#221f1d] hover:border-cyan-500/30 transition-all cursor-pointer group"
         >
           <div class="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </div>
           <div class="flex-1">
             <div class="flex items-center justify-between">
-              <h3 class="text-base font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">Tailscale &amp; WireGuard Ready</h3>
+              <h3 class="text-base font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">Responsive Navbar &amp; Vault Drawer</h3>
               <span id="mobile-indicator-2" class="w-2.5 h-2.5 rounded-full bg-cyan-400 opacity-0 transition-opacity"></span>
             </div>
             <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
-              Host Newtbook on your home server or Raspberry Pi and open it securely on your smartphone via Tailscale or local Wi-Fi. Add it to your home screen as a PWA.
+              Tap the mobile hamburger navbar button to slide open your notebook vaults, note tree, and tag index without losing your reading position.
             </p>
           </div>
         </button>
@@ -768,6 +768,172 @@ options:
               <p class="text-stone-500 text-[10px]"># Access anywhere securely without port forwarding:</p>
               <p class="text-emerald-400">http://newtbook.tailnet-home.ts.net:8080</p>
               <p class="text-stone-400 text-[10px]">Git auto-commit on mobile save • 0ms server setup</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Native AI Capabilities & MCP Integration -->
+<section id="ai-mcp" class="py-24 bg-[#0a0908] border-b border-[#1c1917] relative overflow-hidden">
+  <!-- Subtle Gradient Accent Glow -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-indigo-500/10 via-purple-500/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-indigo-950/70 border border-indigo-500/30 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-4">
+        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+        <span>Model Context Protocol (MCP)</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+        Native AI Capabilities for Autonomous Agents
+      </h2>
+      <p class="mt-4 text-stone-400 text-base sm:text-lg">
+        Newtbook turns your local markdown notes into an interactive knowledge base for AI agents. With a native, compiled-in Model Context Protocol (MCP) server, your agents can read, write, query, and organize notes with zero cloud lock-in.
+      </p>
+    </div>
+
+    <!-- 2-Column Showcase: Architecture/Tools on Left, Configuration & Agent Interaction on Right -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+      <!-- Left: 3 Core MCP Architectural Pillars -->
+      <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+        <!-- Pillar 1: Native SSE Endpoint -->
+        <div class="p-6 rounded-2xl bg-[#121110] border border-[#24211e] hover:border-indigo-500/40 transition-colors space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-indigo-950/80 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-bold text-sm">
+                ⚡
+              </div>
+              <h3 class="text-base font-bold text-white">Standard SSE Transport (<code class="text-indigo-400 font-mono text-xs">/mcp</code>)</h3>
+            </div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-stone-500 bg-[#1c1917] px-2 py-0.5 rounded border border-[#2e2a28]">Compiled-In</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+            No node packages, python daemons, or bridge adapters needed. The Axum backend natively exposes a persistent Server-Sent Events (SSE) session endpoint ready for Claude Desktop, Cursor, Gemini CLI, and Antigravity.
+          </p>
+        </div>
+
+        <!-- Pillar 2: 6 Dedicated Tools -->
+        <div class="p-6 rounded-2xl bg-[#121110] border border-[#24211e] hover:border-indigo-500/40 transition-colors space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-950/80 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-sm">
+                🛠️
+              </div>
+              <h3 class="text-base font-bold text-white">6 Native Vault Manipulation Tools</h3>
+            </div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-stone-500 bg-[#1c1917] px-2 py-0.5 rounded border border-[#2e2a28]">Tools API</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+            <div class="p-2.5 rounded-lg bg-[#0b0a09] border border-[#1e1c1a] text-stone-300">
+              <span class="text-emerald-400 font-semibold block">read_note</span>
+              <span class="text-[10px] text-stone-500">Read markdown &amp; YAML</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#0b0a09] border border-[#1e1c1a] text-stone-300">
+              <span class="text-emerald-400 font-semibold block">write_note</span>
+              <span class="text-[10px] text-stone-500">Create or patch notes</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#0b0a09] border border-[#1e1c1a] text-stone-300">
+              <span class="text-cyan-400 font-semibold block">list_notes</span>
+              <span class="text-[10px] text-stone-500">Vault file discovery</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#0b0a09] border border-[#1e1c1a] text-stone-300">
+              <span class="text-cyan-400 font-semibold block">list_notebooks</span>
+              <span class="text-[10px] text-stone-500">All configured vaults</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#0b0a09] border border-[#1e1c1a] text-stone-300">
+              <span class="text-purple-400 font-semibold block">list_tags</span>
+              <span class="text-[10px] text-stone-500">Global tag taxonomy</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#0b0a09] border border-[#1e1c1a] text-stone-300">
+              <span class="text-purple-400 font-semibold block">filter_notes_by_tags</span>
+              <span class="text-[10px] text-stone-500">Multi-tag intersection</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Security & Safety -->
+        <div class="p-6 rounded-2xl bg-[#121110] border border-[#24211e] hover:border-indigo-500/40 transition-colors space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-950/80 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-sm">
+                🛡️
+              </div>
+              <h3 class="text-base font-bold text-white">Granular Read-Only Safety Modes</h3>
+            </div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-stone-500 bg-[#1c1917] px-2 py-0.5 rounded border border-[#2e2a28]">Security</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+            Need an AI assistant that inspects your notes for research without permission to edit? Toggle <code>read_only: true</code> in Newtbook settings. The server rejects write operations with explicit safety denials.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Code Mockup & Agent Dialogue -->
+      <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+        <!-- 1. Client Config Snippet -->
+        <div class="rounded-2xl border border-[#24211e] bg-[#0c0a09] p-5 shadow-2xl space-y-3">
+          <div class="flex items-center justify-between border-b border-[#1f1d1b] pb-3">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+              <span class="text-xs font-mono font-bold text-stone-200">Claude Desktop / Cursor Config</span>
+            </div>
+            <span class="text-[10px] font-mono text-stone-500">claude_desktop_config.json</span>
+          </div>
+          <pre class="bg-[#050404] p-4 rounded-xl border border-[#1a1816] text-xs font-mono text-indigo-300 leading-relaxed overflow-x-auto"><code>{
+  "mcpServers": {
+    "newtbook": {
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}</code></pre>
+          <div class="flex items-center justify-between text-[11px] text-stone-500 pt-1">
+            <span>Also works with Tailscale: <code class="text-stone-400">http://my-node:8080/mcp</code></span>
+            <span class="text-emerald-400">✓ Zero setup</span>
+          </div>
+        </div>
+
+        <!-- 2. Live Agent Tool Call Simulation -->
+        <div class="rounded-2xl border border-indigo-500/30 bg-[#0c0a09] p-5 shadow-2xl space-y-3 ring-1 ring-indigo-500/10 flex-1 flex flex-col justify-between">
+          <div class="flex items-center justify-between border-b border-[#1f1d1b] pb-3">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-mono font-bold text-white">Live Autonomous Tool Execution</span>
+            </div>
+            <span class="text-[10px] font-mono text-indigo-300 bg-indigo-950/70 border border-indigo-500/30 px-2 py-0.5 rounded">Protocol 2024-11-05</span>
+          </div>
+
+          <div class="space-y-3 text-xs font-mono flex-1">
+            <!-- User Prompt -->
+            <div class="p-3 rounded-lg bg-[#141211] border border-[#24211e]">
+              <span class="text-indigo-400 font-semibold block mb-0.5">User Prompt:</span>
+              <span class="text-stone-200">"Summarize all notes tagged #architecture and update my Roadmap note with sprint tasks."</span>
+            </div>
+
+            <!-- Agent Reasoning & Tool Invocation -->
+            <div class="p-3 rounded-lg bg-[#070605] border border-[#1e1c1a] space-y-2">
+              <div class="flex items-center space-x-2 text-stone-400 text-[11px]">
+                <span class="text-cyan-400">→</span>
+                <span>Agent calls <code class="text-cyan-300 font-bold">filter_notes_by_tags(["architecture"])</code></span>
+              </div>
+              <div class="flex items-center space-x-2 text-stone-400 text-[11px]">
+                <span class="text-cyan-400">→</span>
+                <span>Agent calls <code class="text-cyan-300 font-bold">read_note("Backend Design.md")</code></span>
+              </div>
+              <div class="flex items-center space-x-2 text-stone-400 text-[11px]">
+                <span class="text-emerald-400">→</span>
+                <span>Agent calls <code class="text-emerald-300 font-bold">write_note("Roadmap.md", updated_content)</code></span>
+              </div>
+            </div>
+
+            <!-- AI Response -->
+            <div class="p-3 rounded-lg bg-emerald-950/20 border border-emerald-500/30 text-emerald-200">
+              <span class="text-emerald-400 font-semibold block mb-0.5 font-sans">AI Agent:</span>
+              <p class="text-[11px] font-sans leading-relaxed text-stone-300">
+                "I've analyzed your architecture notes and appended 3 new task checkboxes directly into <code>Roadmap.md</code>. Your local Git status bar shows the changes ready to commit."
+              </p>
             </div>
           </div>
         </div>
