@@ -6,7 +6,11 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
 
 <!-- Hero Section -->
 <section class="relative overflow-hidden pt-16 pb-24 md:pt-28 md:pb-36 border-b border-[#1c1917]">
+  <!-- Subtle Ambient Glow & Watermark Mascot in Background -->
   <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.18),rgba(255,255,255,0))]"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[850px] h-[650px] sm:h-[850px] pointer-events-none opacity-[0.035] select-none z-0">
+    <img src="/assets/img/newtbook-logo.svg" alt="" class="w-full h-full object-contain" aria-hidden="true" />
+  </div>
   
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
     <!-- Release Badge -->
@@ -40,8 +44,13 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
     </div>
 
     <!-- Stylized Hero UI Showcase -->
-    <div class="mt-16 max-w-6xl mx-auto">
-      <div class="relative rounded-2xl p-2 sm:p-3 bg-gradient-to-b from-[#2e2b29] to-[#121110] border border-[#383330] shadow-2xl">
+    <div class="mt-16 max-w-6xl mx-auto relative">
+      <!-- Playful Mascot Peeking from Behind the Main Dashboard Screenshot -->
+      <div class="hidden lg:block absolute -top-20 right-12 z-0 w-28 h-28 pointer-events-none transform -rotate-6 hover:scale-110 transition-transform">
+        <img src="/assets/img/newt-peeking.svg" alt="Newt mascot peeking over application window" class="w-full h-full object-contain" />
+      </div>
+
+      <div class="relative z-10 rounded-2xl p-2 sm:p-3 bg-gradient-to-b from-[#2e2b29] to-[#121110] border border-[#383330] shadow-2xl">
         <div class="rounded-xl overflow-hidden border border-[#292524] bg-[#0c0a09]">
           <!-- Browser Titlebar Chrome -->
           <div class="flex items-center justify-between px-4 py-2.5 bg-[#141211] border-b border-[#24211e]">
@@ -107,7 +116,18 @@ description: "Self-contained, offline-first markdown notebook featuring Obsidian
     <!-- Product Walkthrough Gallery -->
     <div class="space-y-24">
       <!-- Item 1: Live Preview & Native Diagrams with Interactive Carousel -->
-      <div id="diagram-carousel-section" class="space-y-8">
+      <div id="diagram-carousel-section" class="space-y-8 relative">
+        <!-- Playful Artist Newt mascot beside diagrams title -->
+        <div class="hidden xl:flex absolute -top-12 -right-4 z-10 items-center space-x-3 bg-[#181614]/90 border border-emerald-500/30 rounded-2xl p-2 px-3 backdrop-blur-md shadow-xl">
+          <div class="w-12 h-12 flex-shrink-0">
+            <img src="/assets/img/newt-artist-diagrams.svg" alt="Newt painting diagrams" class="w-full h-full object-contain" />
+          </div>
+          <div class="text-left">
+            <span class="block text-[11px] font-bold text-emerald-400 font-mono">100% Client-Side</span>
+            <span class="block text-[10px] text-stone-400">Mermaid, DOT, Chart.js &amp; Whiteboards</span>
+          </div>
+        </div>
+
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
             <span class="px-2.5 py-1 rounded-md bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold">
@@ -617,8 +637,13 @@ options:
       </div>
 
       <!-- Right: Interactive Smartphone Mockup Showcase -->
-      <div class="lg:col-span-6 flex justify-center">
-        <div class="relative w-full max-w-[340px]">
+      <div class="lg:col-span-6 flex justify-center relative">
+        <!-- Playful Newt Mascot holding phone and peering beside mockup -->
+        <div class="hidden xl:block absolute -top-12 -left-20 z-0 w-36 h-36 pointer-events-none transform -rotate-12 hover:rotate-0 transition-transform">
+          <img src="/assets/img/newt-mobile.svg" alt="Newt mascot using mobile phone" class="w-full h-full object-contain" />
+        </div>
+
+        <div class="relative w-full max-w-[340px] z-10">
           <!-- Glow Accent -->
           <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-500/20 via-teal-500/10 to-transparent rounded-[50px] blur-2xl -z-10"></div>
 
@@ -783,7 +808,14 @@ options:
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-indigo-500/10 via-purple-500/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="text-center max-w-3xl mx-auto mb-16">
+    <div class="text-center max-w-3xl mx-auto mb-16 relative">
+      <!-- Playful Newt Mascot playing with Robot Buddy above AI headline -->
+      <div class="flex justify-center mb-6">
+        <div class="w-48 sm:w-56 h-auto hover:scale-105 transition-transform duration-300">
+          <img src="/assets/img/newt-robot-ai.svg" alt="Newt mascot high-fiving and playing with AI robot buddy" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
       <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-indigo-950/70 border border-indigo-500/30 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-4">
         <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
         <span>Model Context Protocol (MCP)</span>
@@ -1420,7 +1452,12 @@ window.<span class="text-amber-400">newtbook</span>.registerCodeblockRenderer(<s
     </p>
 
     <!-- Docker Compose Tab -->
-    <div class="mt-12 text-left bg-[#121110] border border-[#292524] rounded-2xl p-6 sm:p-8 shadow-2xl">
+    <div class="mt-12 text-left bg-[#121110] border border-[#292524] rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <!-- Playful Pointing Mascot above code snippet -->
+      <div class="hidden sm:block absolute -top-14 right-6 w-24 h-24 pointer-events-none hover:scale-110 transition-transform">
+        <img src="/assets/img/newt-pointing.svg" alt="Newt mascot pointing at docker command" class="w-full h-full object-contain" />
+      </div>
+
       <h3 class="text-lg font-bold text-white mb-2 flex items-center space-x-2">
         <span>Option 1: Docker Compose</span>
         <span class="text-xs px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300 font-normal">Recommended</span>
